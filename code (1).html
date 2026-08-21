@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harsh's Cyollection - Premium Modern Streetwear</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-color: #0f0f11;
+      --card-bg: #18181b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --text-main: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --border-color: #27272a;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    /* HEADER */
+    header {
+      background: rgba(15, 15, 17, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 18px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #fff, #888);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .cart {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .cart:hover {
+      border-color: var(--text-muted);
+      transform: translateY(-1px);
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 500px;
+      background: linear-gradient(180deg, rgba(15,15,17,0.3) 0%, var(--bg-color) 100%), 
+                  url('https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .hero-content {
+      max-width: 700px;
+    }
+
+    .hero h1 {
+      font-size: 64px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+      line-height: 1.1;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: var(--text-muted);
+      margin-bottom: 30px;
+    }
+
+    .shop-btn {
+      display: inline-block;
+      background: var(--text-main);
+      color: var(--bg-color);
+      padding: 16px 36px;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 1px;
+      transition: all 0.2s ease;
+    }
+
+    .shop-btn:hover {
+      background: #ffffff;
+      transform: scale(1.03);
+      box-shadow: 0 10px 25px rgba(255, 255, 255, 0.15);
+    }
+
+    /* CATEGORIES */
+    .categories {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 40px 20px 20px;
+    }
+
+    .categories button {
+      border: 1px solid var(--border-color);
+      background: var(--card-bg);
+      color: var(--text-muted);
+      padding: 10px 22px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      transition: all 0.2s ease;
+    }
+
+    .categories button.active,
+    .categories button:hover {
+      background: var(--text-main);
+      color: var(--bg-color);
+      border-color: var(--text-main);
+    }
+
+    /* PRODUCTS GRID */
+    .products {
+      max-width: 1280px;
+      margin: auto;
+      padding: 30px 20px 80px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 30px;
+    }
+
+    .product {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .product:hover {
+      transform: translateY(-8px);
+      border-color: #3f3f46;
+      box-shadow: 0 20px 30px rgba(0,0,0,0.5);
+    }
+
+    .img-container {
+      width: 100%;
+      height: 320px;
+      overflow: hidden;
+      background: #27272a;
+    }
+
+    .product img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .product:hover img {
+      transform: scale(1.05);
+    }
+
+    .product-info {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .product-info h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .category {
+      color: var(--text-muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    .price {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      margin-top: auto;
+    }
+
+    .add-btn {
+      width: 100%;
+      border: none;
+      background: var(--text-main);
+      color: var(--bg-color);
+      padding: 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      transition: background 0.2s ease;
+    }
+
+    .add-btn:hover {
+      background: #e4e4e7;
+    }
+
+    /* TOAST MESSAGE */
+    #message {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--accent);
+      color: white;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 999;
+    }
+
+    #message.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* CART PANEL */
+    .cart-panel {
+      position: fixed;
+      right: -420px;
+      top: 0;
+      width: 400px;
+      max-width: 100%;
+      height: 100%;
+      background: var(--card-bg);
+      border-left: 1px solid var(--border-color);
+      z-index: 1000;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .cart-panel.open {
+      right: 0;
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 15px;
+    }
+
+    .cart-header h2 {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .close-cart {
+      border: none;
+      background: var(--border-color);
+      color: var(--text-main);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    #cartItems {
+      flex-grow: 1;
+      overflow-y: auto;
+    }
+
+    .cart-item {
+      border-bottom: 1px solid var(--border-color);
+      padding: 16px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .remove-btn {
+      border: none;
+      background: rgba(239, 68, 68, 0.1);
+      color: #ef4444;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .remove-btn:hover {
+      background: rgba(239, 68, 68, 0.2);
+    }
+
+    .total {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .checkout {
+      width: 100%;
+      margin-top: 20px;
+      padding: 16px;
+      border: none;
+      background: var(--accent);
+      color: white;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .checkout:hover {
+      background: var(--accent-hover);
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border-color);
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 40px;
+      }
+      .hero p {
+        font-size: 15px;
+      }
+      .products {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 15px;
+      }
+      .img-container {
+        height: 240px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">Harsh's Collection</div>
+    <div class="cart" onclick="openCart()" style="cursor:pointer;">
+      Cart (<span id="cartCount">0</span>)
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>WEAR YOUR STYLE</h1>
+      <p>Premium modern fashion curated for your everyday lifestyle.</p>
+      <a href="#products" class="shop-btn">DISCOVER COLLECTION</a>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <div class="categories">
+    <button class="active" onclick="filterProducts('all', this)">ALL</button>
+    <button onclick="filterProducts('tshirt', this)">T-SHIRTS</button>
+    <button onclick="filterProducts('pants', this)">PANTS</button>
+    <button onclick="filterProducts('cargo', this)">CARGO</button>
+    <button onclick="filterProducts('bag', this)">BAGS</button>
+  </div>
+
+  <!-- PRODUCTS -->
+  <section class="products" id="products">
+
+   
+    <div class="product" data-category="tshirt">
+      <div class="img-container">
+        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80" alt="White T-Shirt">
+      </div>
+      <div class="product-info">
+        <h3>Premium White T-Shirt</h3>
+        <div class="category">T-Shirt</div>
+        <div class="price">₹899</div>
+        <button class="add-btn" onclick="addToCart('Premium White T-Shirt', 899)">ADD TO CART</button>
+      </div>
+    </div>
+
+
+
+<div class="product" data-category="cargo">
+      <div class="img-container">
+        <img src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=700&q=80" alt="Cargo Pants">
+      </div>
+      <div class="product-info">
+        <h3>Urban Cargo Pants</h3>
+        <div class="category">Cargo</div>
+        <div class="price">₹1,499</div>
+        <button class="add-btn" onclick="addToCart('Urban Cargo Pants', 1499)">ADD TO CART</button>
+      </div>
+    </div>
+
+    <div class="product" data-category="bag">
+      <div class="img-container">
+        <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=80" alt="Backpack">
+      </div>
+      <div class="product-info">
+        <h3>Urban Backpack</h3>
+        <div class="category">Bag</div>
+        <div class="price">₹999</div>
+        <button class="add-btn" onclick="addToCart('Urban Backpack', 999)">ADD TO CART</button>
+      </div>
+    </div>
+
+    <div class="product" data-category="bag">
+      <div class="img-container">
+        <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=700&q=80" alt="Fashion Bag">
+      </div>
+      <div class="product-info">
+        <h3>Classic Fashion Bag</h3>
+        <div class="category">Bag</div>
+        <div class="price">₹1,199</div>
+        <button class="add-btn" onclick="addToCart('Classic Fashion Bag', 1199)">ADD TO CART</button>
+      </div>
+    </div>
+<div class="product" data-category="shoes">
+      <div class="img-container">
+        <img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=700&q=80" alt="Urban Sneakers">
+      </div>
+      <div class="product-info">
+        <h3>Urban Street Sneakers</h3>
+        <div class="category">Shoes</div>
+        <div class="price">₹3,499</div>
+        <button class="add-btn" onclick="addToCart('Urban Street Sneakers', 3499)">ADD TO CART</button>
+      </div>
+    </div>
+
+    <div class="product" data-category="shoes">
+      <div class="img-container">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80" alt="Pro Runner Shoes">
+      </div>
+      <div class="product-info">
+        <h3>Red Performance Runners</h3>
+        <div class="category">Shoes</div>
+        <div class="price">₹4,299</div>
+        <button class="add-btn" onclick="addToCart('Red Performance Runners', 4299)">ADD TO CART</button>
+      </div>
+    </div>
+
+    <!-- WATCHES -->
+    <div class="product" data-category="watch">
+      <div class="img-container">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80" alt="Minimalist Watch">
+      </div>
+      <div class="product-info">
+        <h3>Minimalist Chrono Watch</h3>
+        <div class="category">Watch</div>
+        <div class="price">₹5,999</div>
+        <button class="add-btn" onclick="addToCart('Minimalist Chrono Watch', 5999)">ADD TO CART</button>
+      </div>
+    </div>
+
+    <div class="product" data-category="watch">
+      <div class="img-container">
+        <img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=700&q=80" alt="Black Steel Watch">
+      </div>
+      <div class="product-info">
+        <h3>Stealth Black Watch</h3>
+        <div class="category">Watch</div>
+        <div class="price">₹7,499</div>
+        <button class="add-btn" onclick="addToCart('Stealth Black Watch', 7499)">ADD TO CART</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOAST MESSAGE -->
+  <div id="message">Item added to cart</div>
+
+  <!-- CART PANEL -->
+  <div class="cart-panel" id="cartPanel">
+    <div class="cart-header">
+      <h2>Your Cart</h2>
+      <button class="close-cart" onclick="closeCart()">✕</button>
+    </div>
+
+    <div id="cartItems">
+      <p style="color: var(--text-muted);">Your cart is empty.</p>
+    </div>
+
+    <div class="total">
+      <span>Total</span>
+      <span>₹<span id="cartTotal">0</span></span>
+    </div>
+
+    <button class="checkout" onclick="checkout()">CHECKOUT</button>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 URBAN FIT — All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    let cart = [];
+
+    function addToCart(name, price) {
+      cart.push({ name, price });
+      updateCart();
+
+      const message = document.getElementById("message");
+      message.classList.add("show");
+      setTimeout(() => {
+        message.classList.remove("show");
+      }, 2500);
+    }
+
+    function updateCart() {
+      document.getElementById("cartCount").innerText = cart.length;
+      const cartItems = document.getElementById("cartItems");
+
+      if (cart.length === 0) {
+        cartItems.innerHTML = '<p style="color: var(--text-muted);">Your cart is empty.</p>';
+        document.getElementById("cartTotal").innerText = "0";
+        return;
+      }
+
+      let total = 0;
+      let html = "";
+
+      cart.forEach((item, index) => {
+        total += item.price;
+        html += `
+          <div class="cart-item">
+            <div>
+              <strong>${item.name}</strong><br>
+              <span style="color: var(--text-muted);">₹${item.price}</span>
+            </div>
+            <button class="remove-btn" onclick="removeFromCart(${index})">Remove</button>
+          </div>
+        `;
+      });
+
+      cartItems.innerHTML = html;
+      document.getElementById("cartTotal").innerText = total.toLocaleString('en-IN');
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCart();
+    }
+
+    function openCart() {
+      document.getElementById("cartPanel").classList.add("open");
+    }
+
+    function closeCart() {
+      document.getElementById("cartPanel").classList.remove("open");
+    }
+
+    function filterProducts(category, element) {
+      const buttons = document.querySelectorAll(".categories button");
+      buttons.forEach(btn => btn.classList.remove("active"));
+      element.classList.add("active");
+
+      const products = document.querySelectorAll(".product");
+      products.forEach(product => {
+        if (category === "all" || product.dataset.category === category) {
+          product.style.display = "flex";
+        } else {
+          product.style.display = "none";
+        }
+      });
+    }
+
+    function checkout() {
+      if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+      }
+      alert("Thank you for shopping with URBAN FIT!");
+    }
+  </script>
+
+</body>
+</html>
